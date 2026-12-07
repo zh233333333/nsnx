@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>测一测 你更吸引年上还是年下</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --cream:#FFF9F3; --paper:#FFFFFF; --peach:#F79C73; --apricot:#FFCE93;
+  --deep:#D9754F; --ink:#463A34; --muted:#917F74; --line:#F3E4D7;
+  --soft:#FFF1E4;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); line-height:1.7;
+  min-height:100vh; overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255,206,147,.42), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(247,156,115,.26), transparent 40%),
+    radial-gradient(circle at 78% 92%, rgba(255,206,147,.30), transparent 46%),
+    radial-gradient(circle at 6% 82%, rgba(247,156,115,.16), transparent 40%);
+  background-attachment:fixed;
+}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 56px;position:relative}
+
+/* ---------- 首页 ---------- */
+#home{padding:22px 0 0;text-align:center;animation:fade .7s ease both}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.22em;color:var(--deep);
+  background:rgba(255,255,255,.72);border:1px solid rgba(247,156,115,.35);
+  padding:7px 16px;border-radius:999px;font-weight:500;
+}
+.badge i{width:5px;height:5px;border-radius:50%;background:var(--peach);display:block}
+h1{
+  font-size:clamp(28px,7.8vw,42px);line-height:1.35;margin:26px 0 0;
+  font-weight:700;letter-spacing:.01em;
+}
+h1 .thin{font-weight:300;color:var(--ink)}
+h1 .hl{
+  position:relative;color:var(--deep);white-space:nowrap;
+  background:linear-gradient(transparent 62%,rgba(255,206,147,.85) 62%);
+}
+.lead{margin:20px auto 0;max-width:460px;font-size:14.5px;color:var(--muted);line-height:2}
+.lead b{color:var(--ink);font-weight:500}
+.hero-art{
+  margin:34px auto 0;width:100%;max-width:390px;aspect-ratio:1/.78;position:relative;
+}
+.hero-art .blob{
+  position:absolute;inset:0;border-radius:46% 54% 52% 48%/50% 46% 54% 50%;
+  background:linear-gradient(150deg,#FFE7D0,#FFD3A8 55%,#F8B78F);
+  filter:blur(.4px);box-shadow:0 26px 60px -28px rgba(217,117,79,.55);
+  animation:morph 12s ease-in-out infinite;
+}
+@keyframes morph{
+  0%,100%{border-radius:46% 54% 52% 48%/50% 46% 54% 50%}
+  50%{border-radius:54% 46% 46% 54%/46% 54% 46% 54%}
+}
+.hero-art .tag{
+  position:absolute;background:rgba(255,255,255,.94);border-radius:16px;
+  padding:9px 16px;font-size:13px;font-weight:500;letter-spacing:.04em;
+  box-shadow:0 10px 24px -14px rgba(120,80,60,.6);color:#5C4A40;
+}
+.hero-art .t1{top:11%;left:2%;transform:rotate(-6deg)}
+.hero-art .t2{top:23%;right:-5%;transform:rotate(5deg)}
+.hero-art .mx{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0;
+}
+.hero-art .mx b{
+  font-size:clamp(28px,8vw,36px);font-weight:700;color:#7A4B33;
+  letter-spacing:.18em;line-height:1.42;text-indent:.18em;
+}
+.hero-art .mx i{
+  font-style:normal;font-size:10px;letter-spacing:.34em;color:#A9754F;
+  margin:6px 0;padding:2px 10px;border-top:1px solid rgba(122,75,51,.25);border-bottom:1px solid rgba(122,75,51,.25);
+}
+.hero-art .cap{
+  position:absolute;bottom:9%;left:0;right:0;text-align:center;
+  font-size:10px;letter-spacing:.34em;color:rgba(122,75,51,.55)
+}
+.btn{
+  appearance:none;border:0;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:56px;padding:0 40px;border-radius:999px;font-size:16px;font-weight:600;
+  color:#fff;letter-spacing:.06em;
+  background:linear-gradient(135deg,#F9A97F,#EE7F5B);
+  box-shadow:0 16px 34px -16px rgba(217,117,79,.95),0 2px 0 rgba(255,255,255,.35) inset;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn:disabled{opacity:.65}
+.btn-row{margin-top:38px}
+.tips{margin-top:18px;font-size:12px;color:#B29A8B;letter-spacing:.06em}
+.hidden{display:none!important}
+
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- 答题 ---------- */
+#quiz{padding-top:6px;animation:fade .5s ease both}
+.qtop{
+  position:sticky;top:0;z-index:20;margin:0 -20px;padding:12px 20px 10px;
+  background:linear-gradient(180deg,rgba(255,249,243,.99) 68%,rgba(255,249,243,0));
+  backdrop-filter:blur(6px);
+}
+.qmeta{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.qmeta .num{color:var(--deep);font-weight:600;font-size:13px;letter-spacing:.06em}
+.bar{height:5px;border-radius:99px;background:#F6E3D5;margin-top:9px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFCE93,#F79C73);transition:width .42s cubic-bezier(.3,.8,.3,1)}
+.qcard{
+  margin-top:18px;background:var(--paper);border-radius:24px;padding:26px 22px 22px;
+  box-shadow:0 22px 50px -34px rgba(120,80,60,.65),0 0 0 1px rgba(243,228,215,.9);
+  animation:qin .42s cubic-bezier(.22,.75,.3,1) both;
+}
+@keyframes qin{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+.qno{font-size:11px;letter-spacing:.24em;color:#C9A78F;font-weight:500}
+.qtext{font-size:clamp(19px,5.2vw,23px);line-height:1.62;font-weight:700;margin:12px 0 22px;letter-spacing:.01em}
+#opts{display:flex;flex-direction:column;gap:11px}
+.opt{
+  position:relative;display:flex;align-items:center;gap:12px;
+  min-height:56px;padding:14px 16px;border-radius:16px;
+  background:#FFFDFA;border:1px solid var(--line);
+  font-size:15px;color:#54453D;line-height:1.5;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .2s ease,background .2s ease,transform .16s ease,box-shadow .2s ease;
+}
+.opt .dot{
+  flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+  border:1.5px solid #EBCDB6;display:grid;place-items:center;
+  transition:all .2s ease;
+}
+.opt .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:transparent;transition:background .2s ease}
+.opt.done{
+  border-color:#F0A583;background:linear-gradient(180deg,#FFF3E9,#FFEDDE);
+  box-shadow:0 12px 24px -18px rgba(217,117,79,.9);
+}
+.opt.done .dot{border-color:var(--deep);background:var(--deep)}
+.opt.done .dot::after{background:#fff}
+/* 只在真正有鼠标悬停的设备上给悬停反馈 */
+@media (hover:hover) and (pointer:fine){
+  .opt:hover{border-color:#F3C7A9;background:#FFFAF4;transform:translateY(-1px)}
+  .opt.done:hover{background:linear-gradient(180deg,#FFF3E9,#FFEDDE)}
+}
+.qfoot{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.back{
+  appearance:none;background:transparent;border:0;font-family:inherit;cursor:pointer;
+  font-size:13px;color:#B49C8D;padding:10px 2px;min-height:44px;
+}
+.back:disabled{opacity:.35}
+.hintline{font-size:11.5px;color:#C4AE9E;letter-spacing:.08em}
+
+/* ---------- 结果 ---------- */
+#result{padding-top:4px;animation:fade .6s ease both}
+.res-hero{
+  position:relative;border-radius:28px;padding:30px 24px 26px;overflow:hidden;
+  background:linear-gradient(150deg,var(--c1),var(--c2));
+  box-shadow:0 26px 56px -34px rgba(120,80,60,.75);
+}
+.res-hero::after{
+  content:"";position:absolute;right:-40px;top:-50px;width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.34);filter:blur(6px);
+}
+.res-hero .en{font-family:"Noto Serif SC",serif;font-size:11.5px;letter-spacing:.3em;color:rgba(70,58,52,.62);position:relative}
+.res-hero .rn{font-size:clamp(38px,11vw,54px);font-weight:700;letter-spacing:.06em;line-height:1.2;margin:12px 0 0;position:relative;color:#4A382F}
+.kws{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;position:relative}
+.kw{
+  font-size:12px;letter-spacing:.1em;padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.66);color:#6A5245;border:1px solid rgba(255,255,255,.8)
+}
+.slogan{
+  margin-top:18px;padding-left:14px;border-left:3px solid rgba(122,75,51,.42);
+  font-size:15px;line-height:1.85;color:#5A4237;position:relative;font-weight:500;
+}
+.sec{
+  margin-top:16px;background:var(--paper);border-radius:22px;padding:22px 20px;
+  box-shadow:0 18px 42px -36px rgba(120,80,60,.7),0 0 0 1px rgba(243,228,215,.85);
+}
+.sec-h{display:flex;align-items:baseline;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h b{font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.sec-h span{font-size:10px;letter-spacing:.24em;color:#C6A995;font-weight:500;white-space:nowrap}
+.sec p{margin:0;font-size:14.5px;line-height:2;color:#5B4A41}
+.sec p+p{margin-top:9px}
+
+/* 占比 */
+.ratio{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.ratio .side{text-align:center;flex:0 0 auto}
+.ratio .side em{display:block;font-size:11px;letter-spacing:.16em;color:#A8917F;font-style:normal}
+.ratio .side strong{font-size:26px;font-weight:700;letter-spacing:.02em;color:#5A4237;line-height:1.4}
+.ratio .side strong i{font-size:13px;font-style:normal;margin-left:1px;color:#9C8371}
+.ratio .mid{flex:1;text-align:center;padding-bottom:4px}
+.ratio .mid em{font-size:11.5px;color:#B09480;font-style:normal;letter-spacing:.08em}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#F7E9DC;box-shadow:inset 0 1px 3px rgba(150,110,85,.14)}
+.split .a{background:linear-gradient(90deg,#F6B98F,#EE8F66);transition:width .8s cubic-bezier(.3,.9,.3,1)}
+.split .b{background:linear-gradient(90deg,#8FC7D8,#6FAEC6);transition:width .8s cubic-bezier(.3,.9,.3,1)}
+.split-note{display:flex;justify-content:space-between;font-size:11px;color:#BBA595;margin-top:8px;letter-spacing:.06em}
+
+/* 雷达 */
+.radar-wrap{display:grid;place-items:center;margin:2px 0 6px}
+svg.radar{width:100%;max-width:430px;height:auto;overflow:visible}
+.radar .grid{fill:none;stroke:#F1E1D3;stroke-width:1}
+.radar .axis{stroke:#F6E9DD;stroke-width:1}
+.radar .shape{fill:rgba(247,156,115,.30);stroke:#EE8F66;stroke-width:2;stroke-linejoin:round}
+.radar .dot{fill:#D9754F}
+.radar .lb{font-size:12px;fill:#8E7A6C;text-anchor:middle;dominant-baseline:middle;font-weight:500}
+.top3{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;justify-content:center}
+.top3 span{font-size:12px;padding:5px 12px;border-radius:999px;background:#FFF2E6;color:#B26A45;letter-spacing:.06em}
+
+/* 吸引力点 */
+.pts{display:flex;flex-direction:column;gap:9px}
+.pt{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.8;color:#5B4A41}
+.pt i{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;margin-top:3px;
+  background:#FFEBD9;color:#C97B52;font-style:normal;font-size:11px;font-weight:700;
+  display:grid;place-items:center;
+}
+.egg{
+  background:linear-gradient(180deg,#FFF8EE,#FFF3E4);
+  border:1px dashed #EFCBA9;border-radius:18px;padding:16px 16px;
+  font-size:14px;line-height:1.95;color:#7A5C48;
+}
+.tipbox{border-left:3px solid #F3C39E;padding-left:13px;font-size:14.5px;line-height:1.95;color:#5B4A41}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.act{
+  appearance:none;font-family:inherit;cursor:pointer;flex:1 1 30%;min-height:52px;
+  border-radius:14px;font-size:14px;font-weight:500;letter-spacing:.04em;
+  border:1px solid var(--line);background:#fff;color:#5C4A40;
+  transition:transform .16s ease,box-shadow .2s ease,border-color .2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.act.primary{
+  border:0;color:#fff;background:linear-gradient(135deg,#F9A97F,#EE7F5B);
+  box-shadow:0 14px 28px -16px rgba(217,117,79,.9);
+}
+@media (hover:hover) and (pointer:fine){.act:hover{border-color:#F1C9AC}.act.primary:hover{transform:translateY(-1px)}}
+.act:active{transform:scale(.985)}
+.foot{text-align:center;font-size:11.5px;color:#C0AC9C;letter-spacing:.12em;margin:26px 0 4px}
+.toast{
+  position:fixed;left:50%;bottom:38px;transform:translate(-50%,20px);opacity:0;
+  background:rgba(70,58,52,.94);color:#fff;font-size:13px;padding:10px 20px;border-radius:999px;
+  pointer-events:none;transition:all .28s ease;z-index:99;letter-spacing:.05em;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:420px){
+  .wrap{padding:20px 16px 46px}
+  .qcard{padding:22px 17px 18px;border-radius:20px}
+  .sec{padding:19px 17px;border-radius:19px}
+  .res-hero{padding:26px 20px 22px;border-radius:24px}
+  .actions{gap:9px}
+  .act{flex:1 1 100%}
+  .sec-h{gap:7px}
+  .sec-h b{font-size:14px}
+  .sec-h span{font-size:9px;letter-spacing:.16em}
+  .ratio .side strong{font-size:23px}
+  .badge{font-size:10px;letter-spacing:.14em;padding:6px 13px}
+  .hero-art .tag{font-size:12px;padding:8px 13px}
+}
+@media (max-width:359px){
+  .hero-art .t2{display:none}
+  .hero-art .t1{top:8%;left:-3%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <section id="home">
+    <div class="badge"><i></i>ATTRACTION TEST · 25 QUESTIONS</div>
+    <h1><span class="thin">测一测</span><br>你更吸引<span class="hl">年上</span>还是<span class="hl">年下</span></h1>
+    <p class="lead">25 个生活里的小选择，没有对错，也不用动脑。<br>凭第一反应选就好——<b>你会被谁喜欢，其实藏在细节里。</b></p>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="tag t1">稳一点的人</div>
+      <div class="tag t2">有趣一点的人</div>
+      <div class="mx"><b>年上</b><i>OR</i><b>年下</b></div>
+      <div class="cap">A T T R A C T I O N</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="startBtn">开始测试</button>
+    </div>
+    <div class="tips">25 道题 · 约 3 分钟 · 结果可保存图片</div>
+  </section>
+
+  <!-- 答题 -->
+  <section id="quiz" class="hidden">
+    <div class="qtop">
+      <div class="qmeta"><span class="num" id="pnum">1 / 25</span><span>凭第一反应</span></div>
+      <div class="bar"><i id="pfill"></i></div>
+    </div>
+    <div class="qcard">
+      <div class="qno" id="qno">QUESTION 01</div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+      <div class="qfoot">
+        <button class="back" id="backBtn" disabled>← 上一题</button>
+        <span class="hintline">选完自动进入下一题</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="result" class="hidden"></section>
+
+  <div class="foot">· 趣味测试 · 仅供娱乐 ·</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"DIMS":{"A":"温度","B":"稳度","C":"直率","D":"独立","E":"好奇","F":"体贴","G":"分寸","H":"鲜活","I":"耐性","J":"主见"},"ROLES":[{"n":"暖光型","en":"THE WARMLIGHT","kw":["温","照人","稳"],"sl":"你不抢镜，但你在的地方就暖。","w":"你不靠热闹取胜。别人慌的时候，你先把水烧上、把话说慢；你不急着被喜欢，却总有人在你身边待得比预期更久。","h":"你的温柔是有分寸的，不是对谁都开。","p":"A","s":"F","t":"B","c1":"#FFE0CC","c2":"#F8BE9C","accent":"#E08864","p2":"所以你身上有种很少见的松弛：不着急证明自己，也不急着要回应。","att":["会记得你说过的小事","情绪稳得像空调","不追问，但一直在"],"tip":"别把照顾人当成本分，偶尔也让人照顾你一次。","e":"你的聊天记录里，“喝热水”出现了四十多次。","nu":"比你大的人会喜欢你的稳：你不用他操心，还能反过来照看他。","nd":"比你小的人会喜欢你的暖：你不笑他幼稚，还愿意陪他认真。"},{"n":"小太阳","en":"THE SUNBEAM","kw":["直球","鲜活","带气氛"],"sl":"我一出现，场子就热了。","w":"你不太会绕。喜欢就说，开心就笑，冷场了你先开口。你的热情不是没分寸，是你算过——比起错过，先伸手更划算。","h":"你照亮别人的时候，其实也想被接住。","p":"H","s":"J","t":"C","c1":"#FFF1C8","c2":"#F6D57C","accent":"#D9A437","p2":"你是那种进门前三秒就把气氛调亮的人，冷场在你身边活不过两分钟。","att":["冷场救火队长","开心得像会传染","不猜谜，直接说"],"tip":"你的热情很珍贵，留给接得住的人，不必对所有人都满格。","e":"你手机相册里，自拍和合照的比例大概是 1 : 9。","nu":"比你大的人会被你的鲜活击中——他已经很久没遇到这么不设防的人了。","nd":"比你小的人会追着你的光跑：你敢先开口，他就敢跟。"},{"n":"薄荷汽水","en":"THE FIZZ","kw":["清爽","独立","不黏人"],"sl":"离得开，也回得来。","w":"你有自己的生活节奏：有自己的朋友、自己的周末、自己想去的地方。跟你相处不闷，因为你不靠对方填充时间。","h":"你的\"不用陪\"是体谅，不是疏远。","p":"D","s":"E","t":"G","c1":"#EFF3D8","c2":"#CEDCA6","accent":"#5FAE97","p2":"你不查岗、不追问，也不把情绪丢给对方处理——这在关系里是稀缺能力。","att":["有自己的世界","相处起来不闷也不累","不黏人，但很在场"],"tip":"“我自己可以”说多了，对方会真的以为你不需要人。","e":"你一个人吃饭、看电影、逛街，都不觉得尴尬。","nu":"比你大的人喜欢你的不黏：跟你在一起，不用交代每一分钟。","nd":"比你小的人喜欢你的清爽：你不端架子，也不查岗。"},{"n":"深夜电台","en":"THE MIDNIGHT RADIO","kw":["会听","耐性","安静"],"sl":"你想说的，我都接得住。","w":"你不急着给建议，也不抢着讲自己的故事。别人说一半停住，你会等；等他自己想明白，再轻轻接一句。","h":"你听得懂别人的弦外之音，也藏着自己的。","p":"I","s":"A","t":"G","c1":"#F0E4D8","c2":"#CBB49B","accent":"#8188B5","p2":"你身上有种让人愿意说真话的气质：不评判，也不急着安慰，只是稳稳地在。","att":["擅长接住情绪","不打断、不说教","安静但不冷"],"tip":"你听得懂所有人的弦外之音，也记得给自己留一个可以倾诉的人。","e":"你被朋友说过最多的一句是：跟你聊完，我好多了。","nu":"比你大的人愿意在你这里卸下防备：你听得懂，也不催。","nd":"比你小的人会把你当树洞，然后慢慢离不开。"},{"n":"野风","en":"THE WIND","kw":["自由","好奇","不受管"],"sl":"别拴我，我会自己回来。","w":"你对世界有天然的兴趣：想去的地方排着队，想试的事一件接一件。你不喜欢被安排，但你会自己记得回来。","h":"看着飘，其实你比谁都知道回家的路。","p":"E","s":"D","t":"H","c1":"#E5EBDA","c2":"#B7C99B","accent":"#84A85B","p2":"你不喜欢被安排，但你的“不确定”里有一种生命力，让人想跟着你走一段。","att":["有趣，且不重复","敢先迈一步","不困在情绪里"],"tip":"自由很贵，但别把“随时能走”当成不承诺的理由。","e":"你的收藏夹里躺着 37 个“下次一定去”。","nu":"比你大的人会被你的生命力吸引，也想看看你要去哪。","nd":"比你小的人想跟你一起跑：你身上有他想成为的样子。"},{"n":"温白开","en":"THE WARM WATER","kw":["稳","耐性","不折腾"],"sl":"我不惊喜，但我一直在。","w":"你不太会制造戏剧性：约好的事不会变，答应的话会做到。日子在你手里是平的，但那种平，是很多人求的。","h":"你不是没情绪，是把情绪自己消化完了。","p":"B","s":"I","t":"F","c1":"#F4EDE3","c2":"#DCCDB8","accent":"#A99C84","p2":"你的好不响，但很长：约好的事不会变，说出口的话会做到，这在今天已经很稀有。","att":["说到做到","不制造戏剧性","让人安心地睡着"],"tip":"稳不等于沉默，偶尔把在意说出口，别让人靠猜。","e":"你是朋友吵架时，第一个被打电话的那个人。","nu":"比你大的人最懂你的好：不折腾，是成年人的奢侈品。","nd":"比你小的人会觉得你像家：安心，不用演。"},{"n":"反差糖","en":"THE TWIST","kw":["嘴硬","心软","有边界"],"sl":"我说没事，就是有事。","w":"你嘴上从不先低头：\"随便\"\"都行\"\"无所谓\"，可心里早有答案。你的关心都长得不太像关心，但对方总能收到。","h":"你的边界是给不熟的人看的，熟了以后很软。","p":"G","s":"C","t":"A","c1":"#FFE1DF","c2":"#F2B3B0","accent":"#C4788A","p2":"你的关心都长得不太像关心：一句“随便”，背后是把对方爱吃的都记住了。","att":["嘴硬但心很软","有边界，不乱来","熟了以后特别好"],"tip":"偶尔把“其实我在意”说清楚，别人的解读能力没你想的那么强。","e":"你删了三次“在吗”，最后发了个表情包。","nu":"比你大的人吃你这一套：嘴硬，但心是热的。","nd":"比你小的人会被你的反差迷住：凶完还记得给他带饭。"},{"n":"少年气","en":"THE YOUTH","kw":["好奇","鲜活","敢试"],"sl":"先试了再说。","w":"你对新东西的反应总是\"试试看\"，对旧规矩的耐心不太多。别人还在讨论，你已经上路了——错了就改，反正来得及。","h":"你的莽撞是有底气的，不是没想过。","p":"H","s":"E","t":"J","c1":"#F8DCC6","c2":"#E9B693","accent":"#6FA8C4","p2":"你不怕出丑，也不怕重来。别人还在权衡，你已经试完第一轮了。","att":["好奇心旺盛","输得起，也笑得出来","带来新鲜感"],"tip":"冲劲很好，但留一点耐心给需要时间的人和事。","e":"你学任何新东西的第一天，都觉得自己是天才。","nu":"比你大的人会被你的莽撞逗笑，也偷偷羡慕。","nd":"比你小的人会跟你玩到一块：你不装大人。"},{"n":"主心骨","en":"THE ANCHOR","kw":["扛事","果断","靠得住"],"sl":"有我在，你别慌。","w":"一出事，你已经在处理了：打电话、定方案、把人安排好。你不擅长煽情，但你让人安心——这比好听的话稀缺。","h":"你也会累，只是习惯了自己扛。","p":"J","s":"B","t":"A","c1":"#F3E7CF","c2":"#DCC296","accent":"#9A7DBA","p2":"你也不太会喊累，习惯先把局面稳住，再回头处理自己的情绪。","att":["关键时刻顶得住","决定快，不拖","让人有安全感"],"tip":"你可以不用一直当那个“没事，我来”的人。","e":"群里最后一句“那就这么定了”，通常是你发的。","nu":"比你大的人会认可你：你能扛事，也能商量事。","nd":"比你小的人会安心：出事的时候，你已经在处理了。"},{"n":"猫系月光","en":"THE MOONCAT","kw":["独立","分寸","慢热"],"sl":"我不黏人，但我记得你。","w":"你不喜欢随时在线，也不习惯把情绪摊开。别人以为你淡，其实你只是把在意藏得深——你说过的话、答应的事，一件都没落下，像月亮，不吵，但一直在。","h":"你的冷是保护色，熟了以后会化。","p":"D","s":"G","t":"I","c1":"#EFE3EC","c2":"#D3BCD2","accent":"#8C93B0","p2":"所以被你认真放进心里的人会格外珍惜：你给的不是热闹，是一种不会被丢下的笃定。","att":["有分寸，不越界","安静但靠谱","慢热之后很专一"],"tip":"你的“没事”别人当真了，就会真的走开；想留的人，值得多说一句。","e":"你已读不回，但你在心里回了很长一段。","nu":"比你大的人喜欢你的分寸：不吵不闹，但一直都在。","nd":"比你小的人会想你：你越不回，他越想靠近。"},{"n":"犬系糖","en":"THE PUPPY","kw":["热情","黏人","会哄"],"sl":"那我先喜欢你一下。","w":"你不太藏：喜欢就多走一步，开心就直接说，生气也很快就过去了。你把喜欢摆在明面上，让人不用猜。","h":"你热情是真的，但也很会看脸色。","p":"F","s":"H","t":"C","c1":"#FFE7D6","c2":"#FAC49E","accent":"#E19564","p2":"你不太记仇，也不记场面话：上一秒还在生气，下一秒已经在问对方吃没吃饭。","att":["情绪很直白","会主动，也会哄","让人觉得自己被选中"],"tip":"热情不廉价，但也要留一点给自己，别把对方当成人生的全部。","e":"你发消息的习惯是：一句话分五条发。","nu":"比你大的人会被你的直白治愈：不用猜，很省力。","nd":"比你小的人会跟你黏在一起：你把喜欢说得明明白白。"},{"n":"定海针","en":"THE STEADY","kw":["边界","靠谱","讲道理"],"sl":"先把事说清楚，再谈感情。","w":"你谈关系像谈合作：分工说清楚，钱算明白，情绪也能摆到桌面上。你不觉得这伤感情——说清楚，才走得远。","h":"你讲道理，但对在乎的人很好说话。","p":"B","s":"G","t":"J","c1":"#ECE6E1","c2":"#C6B8AD","accent":"#74A98C","p2":"有人以为你冷，其实你只是不愿意用“猜”来消耗彼此：在你这里，说清楚反而是一种体贴。","att":["边界清楚，不消耗","讲道理，也讲感受","遇事有章法"],"tip":"道理讲完，记得给一个拥抱——有些话，人需要被抱着听。","e":"你的人生清单里，“把话说清楚”排在“浪漫”前面。","nu":"比你大的人会欣赏你的清醒：边界清楚，好相处。","nd":"比你小的人会觉得你可靠：你不画饼，说到的都做到。"}],"QUESTIONS":[{"q":"新开的店排了两小时队——","o":[{"t":"排着，正好聊聊","p":"I","s":"A","a":"u"},{"t":"先去附近逛逛，回头再看","p":"E","s":"J","a":"d"},{"t":"看看队伍动没动，再决定","p":"B","s":"G","a":"n"},{"t":"算了，改天再来","p":"D","s":"G","a":"n"}]},{"q":"第一次见朋友的朋友，你会——","o":[{"t":"先听，等话题自然落到我","p":"I","s":"G","a":"u"},{"t":"直接问：你最近在忙什么","p":"C","s":"H","a":"d"},{"t":"观察一下谁比较聊得来","p":"A","s":"G","a":"n"},{"t":"主动把场子接过来","p":"J","s":"F","a":"u"}]},{"q":"KTV 里没人点歌，气氛有点冷——","o":[{"t":"我先点一首，破个冰","p":"H","s":"J","a":"d"},{"t":"推给最会唱的那个人","p":"F","s":"G","a":"u"},{"t":"点一首大家都会的","p":"A","s":"B","a":"u"},{"t":"无所谓，冷就冷一会儿","p":"D","s":"I","a":"n"}]},{"q":"打车发现司机绕了远路——","o":[{"t":"直接说：师傅，这条路绕了","p":"C","s":"J","a":"d"},{"t":"先看导航确认，再开口","p":"B","s":"G","a":"u"},{"t":"算了，多几块钱","p":"I","s":"D","a":"n"},{"t":"下车时平静提一句","p":"G","s":"C","a":"u"}]},{"q":"周末醒来，窗帘缝里透进光——","o":[{"t":"再躺十分钟，什么都不想","p":"D","s":"I","a":"n"},{"t":"起来煮点东西吃","p":"F","s":"B","a":"u"},{"t":"抓手机看有没有人找我","p":"A","s":"H","a":"d"},{"t":"干脆出门，随便走走","p":"E","s":"H","a":"d"}]},{"q":"手机摔了，屏幕裂了一道——","o":[{"t":"先看还能不能用","p":"B","s":"J","a":"u"},{"t":"拍张照发出去吐槽","p":"H","s":"C","a":"d"},{"t":"直接预约维修","p":"J","s":"B","a":"u"},{"t":"心里骂一句，然后贴个膜","p":"I","s":"G","a":"n"}]},{"q":"被安排坐在一整桌陌生人中间——","o":[{"t":"先跟左右各聊两句","p":"F","s":"A","a":"u"},{"t":"安静吃饭，偶尔接话","p":"I","s":"G","a":"n"},{"t":"找到最有趣的那个聊起来","p":"E","s":"C","a":"d"},{"t":"全程照顾场面，别冷场","p":"F","s":"J","a":"u"}]},{"q":"拍照时被要求“笑一个”——","o":[{"t":"标准微笑，交差","p":"G","s":"B","a":"u"},{"t":"做鬼脸，反正拍的是我","p":"H","s":"E","a":"d"},{"t":"让对方先示范","p":"F","s":"A","a":"n"},{"t":"说：拍侧脸吧，好看点","p":"C","s":"H","a":"d"}]},{"q":"追剧追到凌晨三点——","o":[{"t":"就剩一集，看完","p":"E","s":"H","a":"d"},{"t":"关了，明天还要早起","p":"B","s":"I","a":"u"},{"t":"看进度条，再看十分钟","p":"I","s":"G","a":"n"},{"t":"干脆拉人一起看","p":"H","s":"F","a":"d"}]},{"q":"同事随口问“周末干嘛了”——","o":[{"t":"详细说，顺便反问他","p":"C","s":"A","a":"d"},{"t":"一句“在家躺着”","p":"D","s":"G","a":"n"},{"t":"挑一件好玩的讲","p":"H","s":"F","a":"d"},{"t":"说个大概，不多展开","p":"G","s":"B","a":"u"}]},{"q":"半夜收到一条很长的工作消息——","o":[{"t":"先看完，明早回","p":"B","s":"G","a":"u"},{"t":"现在就回，免得惦记","p":"J","s":"C","a":"n"},{"t":"扫一眼，明天再说","p":"D","s":"I","a":"n"},{"t":"回一句“收到，明天处理”，睡","p":"G","s":"B","a":"u"}]},{"q":"出门旅行，住民宿还是酒店——","o":[{"t":"酒店，干净省心","p":"B","s":"G","a":"u"},{"t":"民宿，能遇到有意思的人","p":"E","s":"H","a":"d"},{"t":"看评价，哪个划算住哪个","p":"J","s":"B","a":"n"},{"t":"到了再说，先订一晚","p":"D","s":"E","a":"d"}]},{"q":"演唱会散场，人潮往外涌——","o":[{"t":"站边上等一会儿，不挤","p":"I","s":"G","a":"u"},{"t":"跟着人流冲，早点到地铁","p":"H","s":"J","a":"d"},{"t":"找同行的人，别走散","p":"F","s":"B","a":"u"},{"t":"等人走完，去后台看看","p":"E","s":"D","a":"d"}]},{"q":"路边有只猫蹭你的腿——","o":[{"t":"蹲下来摸，问它叫什么","p":"H","s":"A","a":"d"},{"t":"看一眼，继续走","p":"D","s":"G","a":"n"},{"t":"拍张照，存进相册里","p":"H","s":"E","a":"d"},{"t":"想起家里那只，加快脚步","p":"F","s":"A","a":"u"}]},{"q":"奶茶店出新品，名字很奇怪——","o":[{"t":"点一杯试试","p":"E","s":"H","a":"d"},{"t":"还是老样子，稳","p":"B","s":"I","a":"u"},{"t":"问店员这是什么味道","p":"C","s":"F","a":"d"},{"t":"看别人点的，再决定","p":"G","s":"B","a":"n"}]},{"q":"有人说你“看着不像这个年纪”——","o":[{"t":"笑着问：那像多大","p":"C","s":"H","a":"d"},{"t":"说：可能我心态好","p":"A","s":"G","a":"u"},{"t":"心里高兴，不表现出来","p":"I","s":"G","a":"n"},{"t":"回一句：你也是","p":"H","s":"J","a":"d"}]},{"q":"朋友临时说“今晚来我家吃饭”——","o":[{"t":"直接答应，带瓶酒过去","p":"J","s":"H","a":"d"},{"t":"问清楚有谁，再决定","p":"B","s":"G","a":"u"},{"t":"说好，顺便带个菜","p":"F","s":"A","a":"u"},{"t":"看今天累不累","p":"I","s":"D","a":"n"}]},{"q":"需要做一个不太好做的决定——","o":[{"t":"列清楚利弊再定","p":"B","s":"J","a":"u"},{"t":"问几个信得过的人","p":"F","s":"A","a":"u"},{"t":"先做，错了再改","p":"H","s":"J","a":"d"},{"t":"拖一拖，等它自己变清楚","p":"I","s":"D","a":"n"}]},{"q":"健身房里，教练让你再加五组——","o":[{"t":"加，来都来了","p":"J","s":"H","a":"d"},{"t":"说今天到这儿，明天继续","p":"G","s":"B","a":"u"},{"t":"讨价还价：三组","p":"C","s":"H","a":"d"},{"t":"看状态，能做就做","p":"I","s":"A","a":"n"}]},{"q":"收到一条 60 秒的语音——","o":[{"t":"听完，逐条回","p":"F","s":"B","a":"u"},{"t":"转文字，扫一眼","p":"J","s":"G","a":"n"},{"t":"直接打电话过去","p":"C","s":"J","a":"d"},{"t":"放着，等有空再听","p":"D","s":"I","a":"n"}]},{"q":"突然降温十度——","o":[{"t":"翻出厚外套，顺手多带一件","p":"F","s":"B","a":"u"},{"t":"里面加层，外面照穿","p":"H","s":"E","a":"d"},{"t":"查天气，看还要冷几天","p":"J","s":"B","a":"n"},{"t":"硬扛，冷一阵就过去了","p":"D","s":"H","a":"d"}]},{"q":"多年没联系的同学突然发来消息——","o":[{"t":"先回，问问近况","p":"A","s":"F","a":"u"},{"t":"看看他想干嘛","p":"B","s":"G","a":"u"},{"t":"直接约：哪天出来吃个饭","p":"J","s":"C","a":"d"},{"t":"隔一会儿再回，客气两句","p":"G","s":"I","a":"n"}]},{"q":"玩游戏连输三把——","o":[{"t":"再来，我就不信","p":"H","s":"J","a":"d"},{"t":"换个游戏，或干脆不玩","p":"D","s":"E","a":"n"},{"t":"研究一下哪里出了问题","p":"B","s":"J","a":"u"},{"t":"笑着认输，给大家点外卖","p":"F","s":"H","a":"u"}]},{"q":"理发师问“想怎么剪”——","o":[{"t":"你看着办，我相信你","p":"A","s":"G","a":"n"},{"t":"说清楚要什么，别动太多","p":"C","s":"B","a":"u"},{"t":"换个没试过的样子","p":"E","s":"H","a":"d"},{"t":"就剪短一点，别的不动","p":"I","s":"B","a":"u"}]},{"q":"一个人走夜路，路灯很暗——","o":[{"t":"加快脚步，手机握在手里","p":"B","s":"J","a":"u"},{"t":"打电话给朋友，边走边聊","p":"A","s":"F","a":"n"},{"t":"戴上耳机，走自己的","p":"D","s":"H","a":"d"},{"t":"看看四周，记住路线","p":"G","s":"B","a":"u"}]}]};
+const DIMS = DATA.DIMS, ROLES = DATA.ROLES, QUESTIONS = DATA.QUESTIONS;
+const KEYS = Object.keys(DIMS);
+const state = { idx: 0, answers: new Array(QUESTIONS.length).fill(-1) };
+
+const $ = s => document.querySelector(s);
+const homeEl = $('#home'), quizEl = $('#quiz'), resEl = $('#result');
+
+/* ---------- 移动端防误选：点击收口 ---------- */
+let lastScroll = 0, scrollTimer = null;
+window.addEventListener('scroll', () => {
+  lastScroll = Date.now();
+  clearTimeout(scrollTimer);
+}, { passive: true });
+
+function bindTap(el, fn){
+  let sx = 0, sy = 0, moved = false, downAt = 0;
+  el.addEventListener('pointerdown', e => {
+    sx = e.clientX; sy = e.clientY; moved = false; downAt = Date.now();
+  }, { passive: true });
+  el.addEventListener('pointermove', e => {
+    if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) moved = true;
+  }, { passive: true });
+  el.addEventListener('click', e => {
+    if (moved) return;                       // 滑动不选
+    if (Date.now() - downAt > 1200) return;  // 长按不选
+    if (Date.now() - lastScroll < 250) return; // 刚滚动过不选
+    fn(e);
+  });
+}
+
+/* ---------- 首页 ---------- */
+bindTap($('#startBtn'), () => {
+  state.idx = 0;
+  state.answers = new Array(QUESTIONS.length).fill(-1);
+  homeEl.classList.add('hidden');
+  resEl.classList.add('hidden');
+  quizEl.classList.remove('hidden');
+  renderQ();
+  window.scrollTo({ top: 0 });
+});
+
+/* ---------- 答题页 ---------- */
+function renderQ(){
+  const i = state.idx, q = QUESTIONS[i];
+  $('#qno').textContent = 'QUESTION ' + String(i + 1).padStart(2, '0');
+  $('#qtext').textContent = q.q;
+  $('#pnum').textContent = (i + 1) + ' / ' + QUESTIONS.length;
+  $('#pfill').style.width = ((i + 1) / QUESTIONS.length * 100) + '%';
+  $('#backBtn').disabled = i === 0;
+
+  const box = $('#opts');
+  box.innerHTML = '';                       // 换题时整块重建，杜绝上一题选中态残留
+  q.o.forEach((o, oi) => {
+    const d = document.createElement('div');
+    d.className = 'opt' + (state.answers[i] === oi ? ' done' : '');
+    d.innerHTML = '<span class="dot"></span><span class="t"></span>';
+    d.querySelector('.t').textContent = o.t;
+    bindTap(d, () => choose(oi, d));
+    box.appendChild(d);
+  });
+}
+
+let locked = false;
+function choose(oi, el){
+  if (locked) return;
+  locked = true;
+  state.answers[state.idx] = oi;
+  el.classList.add('done');
+  const i = state.idx;
+  setTimeout(() => {
+    locked = false;
+    if (i < QUESTIONS.length - 1) {
+      state.idx = i + 1;
+      renderQ();
+      const card = document.querySelector('.qcard');
+      if (card) card.style.animation = 'none';
+      requestAnimationFrame(() => { if (card) card.style.animation = ''; });
+    } else {
+      showResult();
+    }
+  }, 460);
+}
+
+bindTap($('#backBtn'), () => {
+  if (state.idx === 0) return;
+  state.idx--;
+  renderQ();
+});
+
+/* ---------- 计分 ---------- */
+function calc(){
+  const score = {}, avail = {};
+  KEYS.forEach(k => { score[k] = 0; avail[k] = 0; });
+  let up = 0, down = 0;
+  QUESTIONS.forEach((q, qi) => {
+    const pick = state.answers[qi];
+    q.o.forEach((o, oi) => {
+      score[o.p] += 3 * (oi === pick ? 1 : 0); avail[o.p] += 3;
+      if (o.s) { score[o.s] += (oi === pick ? 1 : 0); avail[o.s] += 1; }
+      if (oi === pick) { if (o.a === 'u') up++; else if (o.a === 'd') down++; }
+    });
+  });
+  const rate = {};
+  KEYS.forEach(k => rate[k] = score[k] / (avail[k] || 1));
+  const ranked = ROLES.map(r => ({ r, sc: rate[r.p] * 2.2 + rate[r.s] * 1.35 + rate[r.t] }))
+    .sort((a, b) => b.sc - a.sc);
+  const role = ranked[0].r;
+  const pct = Math.round(Math.min(74, Math.max(26, 50 + (up - down) / Math.max(1, up + down) * 26)));
+  return { role, rate, up: pct, down: 100 - pct };
+}
+
+/* ---------- 雷达 ---------- */
+function radarSVG(rate){
+  const cx = 180, cy = 176, R = 106;
+  const pt = (i, r) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / KEYS.length;
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  };
+  const norm = v => 0.28 + 0.72 * Math.min(1, v / 0.55);
+  let g = '';
+  [0.25, 0.5, 0.75, 1].forEach(f => {
+    const p = KEYS.map((_, i) => pt(i, R * f).map(n => n.toFixed(1)).join(',')).join(' ');
+    g += '<polygon class="grid" points="' + p + '"/>';
+  });
+  KEYS.forEach((_, i) => {
+    const [x, y] = pt(i, R);
+    g += '<line class="axis" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
+  });
+  const shape = KEYS.map((k, i) => pt(i, R * norm(rate[k])).map(n => n.toFixed(1)).join(',')).join(' ');
+  g += '<polygon class="shape" points="' + shape + '"/>';
+  KEYS.forEach((k, i) => {
+    const [x, y] = pt(i, R * norm(rate[k]));
+    g += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.8"/>';
+    const [lx, ly] = pt(i, R + 27);
+    g += '<text class="lb" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '">' + DIMS[k] + '</text>';
+  });
+  return '<svg class="radar" viewBox="0 0 360 356" role="img" aria-label="气质维度雷达图">' + g + '</svg>';
+}
+
+/* ---------- 结果页 ---------- */
+let CURRENT = null;
+function showResult(){
+  const { role, rate, up, down } = calc();
+  CURRENT = { role, rate, up, down };
+  const top3 = KEYS.slice().sort((a, b) => rate[b] - rate[a]).slice(0, 3);
+
+  let tier, tierNote;
+  if (up >= 58) { tier = '年上吸引力更旺'; tierNote = role.nu; }
+  else if (up <= 42) { tier = '年下吸引力更旺'; tierNote = role.nd; }
+  else { tier = '两边通吃'; tierNote = '你不站队：既能被年上的稳接住，也能被年下的热追上，属于很难归类的那类人。'; }
+
+  resEl.style.setProperty('--c1', role.c1);
+  resEl.style.setProperty('--c2', role.c2);
+  resEl.innerHTML = `
+    <div class="res-hero">
+      <div class="en">${role.en}</div>
+      <div class="rn">${role.n}</div>
+      <div class="kws">${role.kw.map(k => `<span class="kw">${k}</span>`).join('')}</div>
+      <div class="slogan">${role.sl}</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><b>为什么是你</b><span>WHY YOU</span></div>
+      <p>${role.w}</p>
+      <p>${role.p2 || ''}</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><b>你的吸引力占比</b><span>WHO FALLS FOR YOU</span></div>
+      <div class="ratio">
+        <div class="side"><em>年上</em><strong>${up}<i>%</i></strong></div>
+        <div class="mid"><em>${tier}</em></div>
+        <div class="side"><em>年下</em><strong>${down}<i>%</i></strong></div>
+      </div>
+      <div class="split"><div class="a" style="width:${up}%"></div><div class="b" style="width:${down}%"></div></div>
+      <div class="split-note"><span>稳 · 有底气</span><span>轻 · 有活力</span></div>
+      <p style="margin-top:14px;font-size:13.5px;color:#7A6759">${tierNote}</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><b>你的气质维度</b><span>RADAR</span></div>
+      <div class="radar-wrap">${radarSVG(rate)}</div>
+      <div class="top3">${top3.map(k => `<span>${DIMS[k]} ${Math.round((0.32 + 0.68 * Math.min(1, rate[k] / 0.55)) * 100)}</span>`).join('')}</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><b>你的隐藏特质</b><span>HIDDEN</span></div>
+      <p>${role.h}</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><b>你的吸引力点</b><span>WHY THEY STAY</span></div>
+      <div class="pts">${role.att.map((t, i) => `<div class="pt"><i>${i + 1}</i><span>${t}</span></div>`).join('')}</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><b>小彩蛋</b><span>EASTER EGG</span></div>
+      <div class="egg">${role.e}</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><b>相处小提醒</b><span>A LITTLE NOTE</span></div>
+      <div class="tipbox">${role.tip}</div>
+    </div>
+
+    <div class="actions">
+      <button class="act primary" id="saveBtn">保存结果卡片</button>
+      <button class="act" id="copyBtn">复制分享文案</button>
+      <button class="act" id="againBtn">再测一次</button>
+    </div>
+  `;
+  quizEl.classList.add('hidden');
+  resEl.classList.remove('hidden');
+  window.scrollTo({ top: 0 });
+
+  bindTap($('#saveBtn'), () => drawCard(CURRENT));
+  bindTap($('#copyBtn'), () => copyShare(CURRENT));
+  bindTap($('#againBtn'), () => {
+    state.idx = 0;
+    state.answers = new Array(QUESTIONS.length).fill(-1);
+    resEl.classList.add('hidden');
+    quizEl.classList.remove('hidden');
+    renderQ();
+    window.scrollTo({ top: 0 });
+  });
+}
+
+/* ---------- 分享文案 ---------- */
+function copyShare(cur){
+  const { role, up, down } = cur;
+  const txt = [
+    '我的吸引力类型是「' + role.n + '」',
+    role.sl,
+    '——' + role.kw.join(' · '),
+    '年上吸引力 ' + up + '% ｜ 年下吸引力 ' + down + '%',
+    '测一测 · 你更吸引年上还是年下，你是哪一种？'
+  ].join('\n');
+  const done = () => toast('分享文案已复制');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallback(txt, done));
+  } else fallback(txt, done);
+}
+function fallback(txt, cb){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); cb(); } catch (e) { toast('请长按结果手动复制'); }
+  document.body.removeChild(ta);
+}
+let tt = null;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800);
+}
+
+/* ---------- 结果卡片（1080 × 1440） ---------- */
+function drawCard(cur){
+  const { role, rate, up, down } = cur;
+  const W = 1080, H = 1440;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+
+  c.fillStyle = '#FFF9F3'; c.fillRect(0, 0, W, H);
+  // 顶部渐变块
+  const gd = c.createLinearGradient(60, 60, 1020, 480);
+  gd.addColorStop(0, role.c1); gd.addColorStop(1, role.c2);
+  roundRect(c, 60, 60, 960, 400, 44); c.fillStyle = gd; c.fill();
+
+  c.fillStyle = 'rgba(70,58,52,.62)';
+  c.font = '400 24px "Noto Serif SC", serif';
+  c.textAlign = 'center';
+  c.fillText(role.en, 540, 152);
+
+  c.fillStyle = '#463A34';
+  c.font = '700 96px "Noto Sans SC", sans-serif';
+  c.fillText(role.n, 540, 268);
+
+  // 关键词
+  c.font = '400 27px "Noto Sans SC", sans-serif';
+  let kwW = role.kw.map(k => c.measureText(k).width + 52);
+  let totalW = kwW.reduce((a, b) => a + b, 0) + 16 * (role.kw.length - 1);
+  let kx = 540 - totalW / 2;
+  role.kw.forEach((k, i) => {
+    roundRect(c, kx, 305, kwW[i], 52, 26);
+    c.fillStyle = 'rgba(255,255,255,.72)'; c.fill();
+    c.fillStyle = '#6A5245'; c.textAlign = 'center';
+    c.fillText(k, kx + kwW[i] / 2, 340);
+    kx += kwW[i] + 16;
+  });
+
+  c.textAlign = 'center';
+  c.font = '500 30px "Noto Sans SC", sans-serif';
+  c.fillStyle = '#5A4237';
+  c.fillText(role.sl, 540, 412);
+
+  // 占比
+  c.textAlign = 'left';
+  c.fillStyle = '#8E7A6C'; c.font = '500 24px "Noto Sans SC", sans-serif';
+  c.fillText('年 上 吸 引 力', 96, 540);
+  c.fillText('年 下 吸 引 力', 984 - c.measureText('年 下 吸 引 力').width, 540);
+
+  c.fillStyle = '#463A34'; c.font = '700 62px "Noto Sans SC", sans-serif';
+  c.fillText(up + '%', 92, 606);
+  c.textAlign = 'right';
+  c.fillText(down + '%', 988, 606);
+
+  // 双色条
+  const barY = 640, barH = 22;
+  c.save();
+  roundRect(c, 92, barY, 896, barH, 11); c.clip();
+  const ga = c.createLinearGradient(92, 0, 500, 0);
+  ga.addColorStop(0, '#F6B98F'); ga.addColorStop(1, '#EE8F66');
+  c.fillStyle = ga; c.fillRect(92, barY, 896 * up / 100, barH);
+  const gb = c.createLinearGradient(540, 0, 988, 0);
+  gb.addColorStop(0, '#8FC7D8'); gb.addColorStop(1, '#6FAEC6');
+  c.fillStyle = gb; c.fillRect(92 + 896 * up / 100, barY, 896 * down / 100, barH);
+  c.restore();
+
+  // 雷达
+  const cx = 330, cy = 880, R = 146;
+  const norm = v => 0.28 + 0.72 * Math.min(1, v / 0.55);
+  const pt = (i, r) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / KEYS.length;
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  };
+  [0.25, 0.5, 0.75, 1].forEach(f => {
+    c.beginPath();
+    KEYS.forEach((_, i) => {
+      const [x, y] = pt(i, R * f);
+      i ? c.lineTo(x, y) : c.moveTo(x, y);
+    });
+    c.closePath(); c.strokeStyle = '#F1E1D3'; c.lineWidth = 1.5; c.stroke();
+  });
+  KEYS.forEach((_, i) => {
+    const [x, y] = pt(i, R);
+    c.beginPath(); c.moveTo(cx, cy); c.lineTo(x, y);
+    c.strokeStyle = '#F6E9DD'; c.stroke();
+  });
+  c.beginPath();
+  KEYS.forEach((k, i) => {
+    const [x, y] = pt(i, R * norm(rate[k]));
+    i ? c.lineTo(x, y) : c.moveTo(x, y);
+  });
+  c.closePath();
+  c.fillStyle = 'rgba(247,156,115,.32)'; c.fill();
+  c.strokeStyle = '#EE8F66'; c.lineWidth = 3; c.stroke();
+  KEYS.forEach((k, i) => {
+    const [x, y] = pt(i, R * norm(rate[k]));
+    c.beginPath(); c.arc(x, y, 4.6, 0, Math.PI * 2); c.fillStyle = '#D9754F'; c.fill();
+    const [lx, ly] = pt(i, R + 36);
+    c.fillStyle = '#8E7A6C'; c.font = '500 24px "Noto Sans SC", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(DIMS[k], lx, ly);
+  });
+  c.textBaseline = 'alphabetic';
+
+  // 右侧：吸引力点
+  const rx = 600;
+  c.textAlign = 'left';
+  c.fillStyle = '#C6A995'; c.font = '500 22px "Noto Sans SC", sans-serif';
+  c.fillText('W H Y   T H E Y   S T A Y', rx, 782);
+  c.fillStyle = '#463A34'; c.font = '700 34px "Noto Sans SC", sans-serif';
+  c.fillText('你的吸引力点', rx, 830);
+
+  let py = 888;
+  role.att.forEach((t, i) => {
+    c.beginPath(); c.arc(rx + 15, py - 10, 15, 0, Math.PI * 2);
+    c.fillStyle = '#FFEBD9'; c.fill();
+    c.fillStyle = '#C97B52'; c.font = '700 18px "Noto Sans SC", sans-serif';
+    c.textAlign = 'center'; c.fillText(String(i + 1), rx + 15, py - 4);
+    c.textAlign = 'left';
+    c.fillStyle = '#5B4A41'; c.font = '400 26px "Noto Sans SC", sans-serif';
+    wrapText(c, t, rx + 42, py, 320, 38);
+    py += 38 * Math.ceil(c.measureText(t).width / 320) + 20;
+  });
+
+  // 小彩蛋
+  roundRect(c, 92, 1096, 896, 158, 24);
+  c.fillStyle = '#FFF6EA'; c.fill();
+  c.setLineDash([8, 7]); c.strokeStyle = '#EFCBA9'; c.lineWidth = 2; c.stroke();
+  c.setLineDash([]);
+  c.fillStyle = '#C6A995'; c.font = '500 20px "Noto Sans SC", sans-serif';
+  c.fillText('E A S T E R   E G G', 124, 1140);
+  c.fillStyle = '#7A5C48'; c.font = '400 25px "Noto Sans SC", sans-serif';
+  wrapText(c, role.e, 124, 1180, 830, 36);
+
+  // 隐藏特质
+  c.fillStyle = '#C6A995'; c.font = '500 20px "Noto Sans SC", sans-serif';
+  c.fillText('H I D D E N', 96, 1312);
+  c.fillStyle = '#6B574B'; c.font = '400 25px "Noto Sans SC", sans-serif';
+  wrapText(c, role.h, 96, 1352, 880, 36);
+
+  // 页脚
+  c.textAlign = 'center';
+  c.fillStyle = '#B9A493'; c.font = '400 22px "Noto Sans SC", sans-serif';
+  c.fillText('测一测 · 你更吸引年上还是年下', 540, H - 40);
+
+  cv.toBlob(b => {
+    const url = URL.createObjectURL(b);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '吸引力类型-' + role.n + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('结果卡片已保存');
+  }, 'image/png', 0.95);
+}
+function roundRect(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+function wrapText(c, text, x, y, maxW, lh){
+  let line = '', yy = y;
+  for (const ch of text) {
+    if (c.measureText(line + ch).width > maxW) { c.fillText(line, x, yy); line = ch; yy += lh; }
+    else line += ch;
+  }
+  if (line) c.fillText(line, x, yy);
+}
+</script>
+</body>
+</html>
